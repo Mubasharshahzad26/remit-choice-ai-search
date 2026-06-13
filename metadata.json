@@ -1,0 +1,8 @@
+{
+  "name": "Remit Choice Information Hub",
+  "description": "An intelligent search hub for Remit Choice, providing instant answers, AI-powered summaries, and easy navigation to find information about services, promotions, and support. Features include text and image search, pagination, and a clean, responsive interface.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": []
+}

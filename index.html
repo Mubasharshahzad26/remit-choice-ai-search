@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Remit Choice Information Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              'primary': '#00409B',
+              'accent': '#FF7B40',
+              'brand-orange': '#E25224',
+              'cta-accent': '#FFC33E',
+              'light-bg': '#F6F6F6',
+              'light-card': '#ffffff',
+              'light-text': '#1E1E1E',
+              'light-text-secondary': '#0B2946',
+              'dark-bg': '#0B2946',
+              'dark-card': '#1E1E1E',
+              'dark-text': '#F6F6F6',
+              'dark-text-secondary': '#B8B8B8',
+              'highlight': 'rgba(0, 64, 155, 0.1)',
+              'dark-highlight': 'rgba(0, 64, 155, 0.2)',
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      /* --- Google Translate Widget Custom Styling --- */
+      #google_translate_element_wrapper .goog-te-gadget-simple {
+        display: flex;
+        align-items: center;
+        background-color: transparent !important;
+        border: 1px solid #d1d5db !important; /* gray-300 */
+        border-radius: 0.375rem !important; /* rounded-md */
+        padding: 0.5rem 0.75rem !important;
+        transition: background-color 0.2s;
+        cursor: pointer;
+      }
+      .dark #google_translate_element_wrapper .goog-te-gadget-simple {
+        border-color: #4b5563 !important; /* gray-600 */
+      }
+      #google_translate_element_wrapper .goog-te-gadget-simple:hover {
+        background-color: #f3f4f6 !important; /* gray-100 */
+      }
+      .dark #google_translate_element_wrapper .goog-te-gadget-simple:hover {
+        background-color: #374151 !important; /* gray-700 */
+      }
+      #google_translate_element_wrapper .goog-te-gadget-simple .goog-te-menu-value span {
+        color: #6b7280 !important; /* light-text-secondary */
+        font-weight: 500 !important;
+        font-size: 14px !important;
+        line-height: 1;
+      }
+      .dark #google_translate_element_wrapper .goog-te-gadget-simple .goog-te-menu-value span {
+        color: #a0aec0 !important; /* dark-text-secondary */
+      }
+      #google_translate_element_wrapper .goog-te-gadget-icon {
+        display: none !important;
+      }
+      /* Add a translate icon before the language text */
+      #google_translate_element_wrapper .goog-te-gadget-simple::before {
+          content: '';
+          display: inline-block;
+          width: 20px;
+          height: 20px;
+          margin-right: 8px;
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%236b7280"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>');
+          background-repeat: no-repeat;
+          background-size: contain;
+          flex-shrink: 0;
+      }
+      .dark #google_translate_element_wrapper .goog-te-gadget-simple::before {
+          background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23a0aec0"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>');
+      }
+
+      body > .skiptranslate {
+        display: none !important;
+      }
+      body {
+        top: 0 !important;
+        font-family: 'Inter', sans-serif;
+      }
+      #goog-gt-tt {
+        display: none !important;
+      }
+      
+      /* --- Lead Form Modal Input Styling --- */
+      .form-input {
+        display: block;
+        width: 100%;
+        border-radius: 0.375rem;
+        border: 1px solid #d1d5db; /* gray-300 */
+        padding: 0.5rem 0.75rem;
+        background-color: #ffffff; /* light-card */
+        color: #1f2937; /* light-text */
+        transition: border-color 0.2s, box-shadow 0.2s;
+        box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);
+      }
+      .form-input:focus {
+        outline: none;
+        border-color: #00409B; /* primary */
+        box-shadow: 0 0 0 2px rgba(0, 64, 155, 0.3);
+      }
+      .dark .form-input {
+        border-color: #4b5563; /* gray-600 */
+        background-color: #1E1E1E; /* dark-card */
+        color: #F6F6F6; /* dark-text */
+      }
+      /* select arrow for dark mode */
+      .dark select.form-input {
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20"><path stroke="%23B8B8B8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 8l4 4 4-4"/></svg>');
+        background-repeat: no-repeat;
+        background-position: right 0.5rem center;
+        background-size: 1.5em 1.5em;
+        -webkit-appearance: none;
+        appearance: none;
+        padding-right: 2.5rem;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.21.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-light-bg dark:bg-dark-bg text-light-text dark:text-dark-text antialiased">
+    <div id="root"></div>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE}, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
